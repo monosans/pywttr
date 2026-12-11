@@ -23,7 +23,7 @@ jobs:
       - run: git merge-base --is-ancestor HEAD origin/main
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: "3.14" # attest-action locks cffi and pydantic-core without 3.15 wheels
+          python-version: "3.15"
           enable-cache: false
       - run: uv build --no-cache
       - uses: astral-sh/attest-action@39b6ce43875c196a579e31635b11aa2a2036384a # v0.0.7
