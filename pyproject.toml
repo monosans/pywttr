@@ -53,16 +53,16 @@ dev = [
   "covdefaults==2.3",
   "mypy==2.4.1",
   "pytest-cov==7.1.0",
-  "ruff==0.17.6",
+  "ruff==0.17.7",
   { include-group = "test" },
 ]
 docs = [
   "mkdocstrings==1.0.8",
   "mkdocstrings-python==2.0.11",
-  "ruff==0.17.6",
+  "ruff==0.17.7",
   "zensical==0.1.6",
 ]
-test = ["pytest==9.2.0", "pytest-rerunfailures==16.7", "pytest-xdist==3.8"]
+test = ["pytest==9.2.0", "pytest-rerunfailures==16.7", "pytest-xdist==3.9.0"]
 test-ci = [
   "pytest-github-actions-annotate-failures==0.4.3",
   { include-group = "test" },
