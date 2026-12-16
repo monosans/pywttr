@@ -8,11 +8,9 @@ concurrency:
   cancel-in-progress: false
 permissions: {}
 jobs:
-  publish-pypi:
+  build:
     runs-on: ubuntu-26.04
     if: ${{ github.repository_owner == 'monosans' }}
-    permissions:
-      id-token: write # to attest the build and publish to PyPI with trusted publishing
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -26,5 +24,39 @@ jobs:
           python-version: "3.15"
           enable-cache: false
       - run: uv build --no-cache
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: dist
+          path: dist
+  # Apart from the build, so that a rerun sends PyPI the same files, which it
+  # passes over, and the build never holds the token.
+  publish-pypi:
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      id-token: write # to attest the build and publish to PyPI with trusted publishing
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: dist
+          path: dist
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.15"
+          enable-cache: false
       - uses: astral-sh/attest-action@feb3cb0c981e24ce823147a4d0027be06c8276d5 # v0.0.8
       - run: uv publish --trusted-publishing always --no-cache
+  rerun:
+    # Reruns the failed jobs up to three times, which gets past runners that
+    # never picked a job up. Every upload passes over what is out already. The
+    # Rerun workflow waits for this run to finish.
+    if: ${{ failure() && github.run_attempt < 4 }}
+    needs: publish-pypi
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: write # to start the Rerun workflow
+    steps:
+      - run: gh workflow run rerun.yml --field "run-id=$GITHUB_RUN_ID"
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
