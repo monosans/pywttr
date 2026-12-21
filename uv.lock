@@ -1168,7 +1168,7 @@ test-ci = [
 [[package]]
 name = "pywttr-models"
 version = "2.1.3"
-source = { git = "https://github.com/monosans/pywttr-models?branch=main#63acdcaed25581bc199f4cab7e57ed5886f8d83d" }
+source = { git = "https://github.com/monosans/pywttr-models?branch=main#739bcd474c66a607761a43dd92bb96b95264f618" }
 dependencies = [
     { name = "pydantic" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
