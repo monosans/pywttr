@@ -91,7 +91,8 @@ class Wttr:
         """HTTP client; `None` until the first request if none was passed."""
         return self._session
 
-    @overload
+    # mypy reports 50 or more overloads: https://github.com/python/mypy/pull/22393
+    @overload  # type: ignore[performance-limit]
     def weather(
         self, location: str, /, *, language: Literal[Language.AF]
     ) -> pywttr_models.af.Model: ...
