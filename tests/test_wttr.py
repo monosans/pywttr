@@ -24,7 +24,7 @@ def test_wttr_without_session(language: pywttr.Language) -> None:
 def test_wttr_english_descriptions() -> None:
     """wttr.in sends no `lang_en` or `lang_xx` for English, so both give `weather_desc`."""
     with pywttr.Wttr() as wttr:
-        weather = wttr.weather("Paris", language=pywttr.Language.EN)
+        weather = wttr.weather("Paris")
     assert weather.current_condition
     for current in weather.current_condition:
         assert current.lang_en == current.lang_xx == current.weather_desc
