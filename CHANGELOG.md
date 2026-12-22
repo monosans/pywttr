@@ -2,6 +2,10 @@
 
 [Semantic Versioning](https://semver.org/)
 
+## [4.1.6] - 2026-12-23
+
+- Type checkers accept `weather()` without a `language` again, as in `wttr.weather("Paris")`, and see the English model it returns.
+
 ## [4.1.5] - 2026-11-15
 
 - Declare typing-extensions as a dependency on Python before 3.13, where pywttr takes `TypeVar` from it. It used to come only through pydantic.
