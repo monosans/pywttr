@@ -10,7 +10,7 @@ uvx prek run --all-files
 uv run --group docs --no-group dev zensical build
 ```
 
-The tests forbid fields the models don't know. If they fail on an extra or a missing field, wttr.in changed its response: fix the model in [pywttr-models](https://github.com/monosans/pywttr-models). If `test_language_matches_wttr_in` fails, its list of languages changed: update pywttr-models first, then the `weather()` overloads here and in the twin.
+The tests forbid fields the models don't know. If they fail on an extra or a missing field, wttr.in changed its response: fix the model in [pywttr-models](https://github.com/monosans/pywttr-models). If `test_language_matches_wttr_in` shows a difference between two sets, its languages changed: update pywttr-models first, then the `weather()` overloads here and in the twin.
 
 ## Conventions
 
